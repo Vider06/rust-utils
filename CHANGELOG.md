@@ -21,4 +21,7 @@ Notable workspace and crate changes are documented here. Each crate is independe
 
 ### Fixed
 
+- rsutil-runner: output capture now retries a pipe read interrupted by a signal instead of failing the run with `OutputRead`.
+- rsutil-runner: `Runner::run` no longer waits indefinitely for processes started by the child that inherited the output pipes. Output readers are now bounded process-wide; once 64 readers are still active, new runs fail before spawning a child until reader capacity becomes available. Reader-thread creation failures are reported and the direct child is terminated.
+- rsutil-runner: inherited-pipe integration tests now use the Rust test executable as a portable process helper, so the timeout, descendant-drain, and large-output scenarios run on Linux, macOS, and Windows.
 - rsutil-redact: `Redactor::redact` no longer leaks part of a secret that overlaps another match (`abcd` and `cdef` in `abcdef` left `ef` behind), and short secrets that occur inside `[REDACTED]` no longer corrupt markers already inserted.
