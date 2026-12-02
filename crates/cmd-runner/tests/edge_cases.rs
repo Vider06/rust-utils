@@ -22,7 +22,7 @@ fn inherited_pipe_parent_helper() {
     };
 
     let executable = std::env::current_exe().expect("integration test executable path");
-    ProcessCommand::new(executable)
+    let mut descendant = ProcessCommand::new(executable)
         .args(["--exact", "inherited_pipe_descendant_helper", "--nocapture"])
         .env(DESCENDANT_MODE, "1")
         .env(
@@ -33,6 +33,12 @@ fn inherited_pipe_parent_helper() {
         .stderr(Stdio::inherit())
         .spawn()
         .expect("spawn descendant with inherited output pipes");
+
+    // Reap the deliberately detached descendant asynchronously. Waiting here
+    // would keep the direct child alive and defeat the inherited-pipe scenario.
+    thread::spawn(move || {
+        let _ = descendant.wait();
+    });
 
     // In timeout mode, keep the direct child alive so Runner must terminate it.
     if mode == "timeout" {
