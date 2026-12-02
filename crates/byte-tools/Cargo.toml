@@ -1,6 +1,6 @@
 [package]
 name = "rsutil-bytes"
-version = "0.1.0"
+version = "0.2.0"
 description = "Bounded binary readers, endian conversions, and human-readable byte formatting"
 edition.workspace = true
 rust-version.workspace = true

@@ -6,7 +6,7 @@ Bounds-checked binary cursor operations and byte-count formatting/parsing using 
 
 ~~~toml
 [dependencies]
-rsutil-bytes = "0.1"
+rsutil-bytes = "0.2"
 ~~~
 
 ## Public API

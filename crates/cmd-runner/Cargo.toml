@@ -1,6 +1,6 @@
 [package]
 name = "rsutil-runner"
-version = "0.1.0"
+version = "0.2.0"
 description = "Controlled child-process execution with timeouts and bounded output"
 edition.workspace = true
 rust-version.workspace = true
