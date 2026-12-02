@@ -6,7 +6,7 @@ Environment-variable parsing and validation helpers. Error messages identify the
 
 ~~~toml
 [dependencies]
-rsutil-config = "0.1"
+rsutil-config = "0.2"
 ~~~
 
 ## Public API

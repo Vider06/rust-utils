@@ -6,7 +6,7 @@ Runs child processes without implicit shell parsing, with a wall-clock timeout a
 
 ~~~toml
 [dependencies]
-rsutil-runner = "0.1"
+rsutil-runner = "0.2"
 ~~~
 
 ## Public API

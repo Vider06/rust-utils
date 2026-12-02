@@ -38,7 +38,7 @@ Add only the package you need:
 
 ~~~toml
 [dependencies]
-rsutil-bytes = "0.1"
+rsutil-bytes = "0.2"
 ~~~
 
 Each crate README documents its exact public API, examples, errors, recovery guidance, and limitations.
