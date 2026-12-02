@@ -5,13 +5,13 @@ Eleven independently versioned Cargo packages make up rust-utils. Package names 
 | Package | Source directory | Responsibility | API guide |
 | --- | --- | --- | --- |
 | rsutil-artifact | artifact-guard | SHA-256, Ed25519, SemVer | [README](artifact-guard/README.md) |
-| rsutil-bytes | byte-tools | Bounded binary reads, byte formatting | [README](byte-tools/README.md) |
-| rsutil-runner | cmd-runner | Controlled child processes | [README](cmd-runner/README.md) |
-| rsutil-config | config-tools | Environment parsing and validation | [README](config-tools/README.md) |
+| rsutil-bytes | byte-tools | Bounded binary reads, byte formatting, exact SI/IEC parsing | [README](byte-tools/README.md) |
+| rsutil-runner | cmd-runner | Controlled child processes, timeouts, bounded output readers | [README](cmd-runner/README.md) |
+| rsutil-config | config-tools | Environment parsing, compound durations, validation | [README](config-tools/README.md) |
 | rsutil-clip | crossclip | Desktop text clipboard | [README](crossclip/README.md) |
 | rsutil-fs | fs-guard | Atomic writes, bounded reads, path validation | [README](fs-guard/README.md) |
 | rsutil-lock | process-lock | Cross-process advisory locks | [README](process-lock/README.md) |
-| rsutil-redact | redact-kit | Secret wrappers and redaction | [README](redact-kit/README.md) |
+| rsutil-redact | redact-kit | Secret wrappers and overlap-safe redaction | [README](redact-kit/README.md) |
 | rsutil-retry | retry-kit | Retry policies and backoff | [README](retry-kit/README.md) |
 | rsutil-shutdown | shutdown-kit | Cooperative shutdown | [README](shutdown-kit/README.md) |
 | rsutil-system | system-info | System information snapshots | [README](system-info/README.md) |
