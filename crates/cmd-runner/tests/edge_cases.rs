@@ -68,9 +68,8 @@ fn large_output_helper() {
 #[test]
 fn timeout_is_honored_when_a_descendant_keeps_the_output_pipes_open() {
     let started = Instant::now();
-    let result = Runner::new().run(
-        helper_spec("timeout", Duration::from_secs(5)).timeout(Duration::from_secs(1)),
-    );
+    let result = Runner::new()
+        .run(helper_spec("timeout", Duration::from_secs(5)).timeout(Duration::from_secs(1)));
 
     assert!(
         matches!(result, Err(RunError::TimedOut { .. })),
@@ -87,10 +86,7 @@ fn timeout_is_honored_when_a_descendant_keeps_the_output_pipes_open() {
 fn a_child_that_exited_keeps_its_status_when_its_pipes_stay_open() {
     let started = Instant::now();
     let output = Runner::new()
-        .run(
-            helper_spec("exit-early", Duration::from_secs(3))
-                .timeout(Duration::from_millis(800)),
-        )
+        .run(helper_spec("exit-early", Duration::from_secs(3)).timeout(Duration::from_millis(800)))
         .expect("the direct child exited before the timeout");
 
     assert!(
@@ -105,9 +101,7 @@ fn a_child_that_exited_keeps_its_status_when_its_pipes_stay_open() {
 #[test]
 fn output_of_a_descendant_that_finishes_within_the_grace_period_is_complete() {
     let output = Runner::new()
-        .run(
-            helper_spec("exit-early", Duration::from_millis(50)).timeout(Duration::from_secs(3)),
-        )
+        .run(helper_spec("exit-early", Duration::from_millis(50)).timeout(Duration::from_secs(3)))
         .expect("process runs");
 
     assert!(
@@ -131,8 +125,6 @@ fn output_larger_than_a_pipe_buffer_is_drained_on_every_platform() {
         .expect("large-output helper runs");
 
     assert!(output.success());
-    assert!(
-        output.stdout.iter().filter(|&&byte| byte == b'x').count() >= 300_000
-    );
+    assert!(output.stdout.iter().filter(|&&byte| byte == b'x').count() >= 300_000);
     assert!(!output.stdout_truncated);
 }

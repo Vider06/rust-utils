@@ -221,7 +221,10 @@ impl fmt::Display for RunError {
             Self::PipeUnavailable => formatter.write_str("child output pipe was unavailable"),
             Self::ReaderPanicked => formatter.write_str("child output reader thread panicked"),
             Self::OutputReadersExhausted { limit } => {
-                write!(formatter, "output reader capacity exhausted (maximum {limit} active readers)")
+                write!(
+                    formatter,
+                    "output reader capacity exhausted (maximum {limit} active readers)"
+                )
             }
             Self::OutputReaderSpawn(error) => {
                 write!(formatter, "could not start child output reader: {error}")
