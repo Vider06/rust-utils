@@ -9,7 +9,7 @@ updates:
       default-days: 7
     open-pull-requests-limit: 5
     groups:
-      rust-dependencies:
+      all-cargo-dependencies:
         patterns:
           - "*"
 
@@ -20,3 +20,7 @@ updates:
     cooldown:
       default-days: 7
     open-pull-requests-limit: 5
+    groups:
+      all-github-actions-dependencies:
+        patterns:
+          - "*"
